@@ -18,7 +18,7 @@
             packages = [
               pkgs.python312
               pkgs.uv
-              pkgs.basedpyright
+              pkgs.ty
               pkgs.git
               pkgs.fish
               pkgs.starship

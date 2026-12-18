@@ -38,8 +38,8 @@
     {
       "label": "Type check Python",
       "type": "process",
-      "command": "basedpyright",
-      "args": [],
+      "command": "ty",
+      "args": ["check"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     }

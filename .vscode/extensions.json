@@ -2,7 +2,7 @@
   "recommendations": [
     "ms-python.python",
     "ms-python.debugpy",
-    "detachhead.basedpyright",
+    "astral-sh.ty",
     "charliermarsh.ruff"
   ]
 }

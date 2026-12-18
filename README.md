@@ -22,9 +22,11 @@ For Mesa, use `RSCODE_GPU_WRAPPER=mesa nix run .#rscode`. On NixOS or when
 graphics are already configured, use `RSCODE_GPU_WRAPPER=none nix run .#rscode`.
 
 Install the recommended extensions when prompted. The workspace recommends
-Python, Python Debugger, BasedPyright, and Ruff. RSCode extension support depends
+Python, Python Debugger, ty, and Ruff. RSCode extension support depends
 on its compatibility with each extension. If diagnostics do not appear, check
-the BasedPyright and Extension Host channels in **View → Output**.
+the ty and Extension Host channels in **View → Output**.
+
+If BasedPyright is already installed, disable it for this workspace to avoid duplicate diagnostics.
 
 ## Editor workflow
 
@@ -50,19 +52,19 @@ uv run --locked python scripts/02_ring_buffer.py
 uv run --locked pytest
 uv run --locked ruff check .
 uv run --locked ruff format .
-basedpyright
+ty check
 ```
 
-The shell supplies Python 3.12, uv, and the BasedPyright CLI. The project lock
+The shell supplies CPython 3.12, uv, and the ty CLI. The project lock
 file pins Python dependencies. Without Nix, install Python 3.12 and uv, then
 run `uv sync --locked`. For CLI type checking outside Nix, use
-`uvx basedpyright`.
+`uvx ty check`.
 
 ## Layout
 
 - `scripts/` contains runnable experiments.
 - `src/python_basics/` contains reusable examples.
 - `tests/` contains pytest tests.
-- `pyproject.toml` configures dependencies, Ruff, pytest, and BasedPyright.
+- `pyproject.toml` configures dependencies, Ruff, pytest, and ty.
 - `flake.nix` and `flake.lock` define the Nix shell and RSCode launcher.
 - `uv.lock` records the Python dependency versions.
