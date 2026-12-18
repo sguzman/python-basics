@@ -85,22 +85,9 @@
                   echo "Could not determine the NVIDIA driver version." >&2
                   exit 1
                 fi
-                export RSCODE_NVIDIA_VERSION
-                wrapper="$(nix build --impure --no-link --print-out-paths --expr '
-                  let
-                    gl = builtins.getFlake "github:nix-community/nixGL/4306ae1d15adf3d386f1462b330d4f2648404711";
-                    pkgs = import gl.inputs.nixpkgs {
-                      system = builtins.currentSystem;
-                      config.allowUnfree = true;
-                    };
-                    wrappers = import (gl.outPath + "/default.nix") {
-                      inherit pkgs;
-                      nvidiaVersion = builtins.getEnv "RSCODE_NVIDIA_VERSION";
-                      enable32bits = false;
-                      enableIntelX86Extensions = false;
-                    };
-                  in wrappers.nixVulkanNvidia
-                ')"
+                source ${./nix/nvidia-wrapper.sh}
+                wrapper="$(prepare_nvidia_wrapper "$profile/nvidia" "$RSCODE_NVIDIA_VERSION" \
+                  "${pkgs.jq}/bin/jq" "${pkgs.lib.getExe' pkgs.util-linux "flock"}")"
                 # RSCode's CLI can hide a failed GUI child. Start the packaged
                 # GUI directly so its errors and exit status remain visible.
                 # Some NVIDIA systems crash while probing the NVIDIA EGL vendor.

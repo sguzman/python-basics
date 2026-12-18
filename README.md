@@ -18,6 +18,13 @@ NVIDIA graphics wrapper. It uses a separate persistent profile under
 `~/.rscode/extensions`. Startup output is saved to `launcher.log` in that
 profile.
 
+For NVIDIA, the launcher reuses an existing installer in the Nix store when
+available, records its SHA-256 hash, and keeps the installer and graphics
+wrapper alive with Nix GC roots under the profile's `nvidia/` directory.
+The initial hash is calculated from the existing or freshly downloaded installer.
+The first launch for a new driver version may download the installer.
+Old versions remain rooted until their entries are removed from that directory.
+
 For Mesa, use `RSCODE_GPU_WRAPPER=mesa nix run .#rscode`. On NixOS or when
 graphics are already configured, use `RSCODE_GPU_WRAPPER=none nix run .#rscode`.
 
