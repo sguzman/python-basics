@@ -62,8 +62,8 @@ uv run --locked ruff format .
 ty check
 ```
 
-The shell supplies CPython 3.12, uv, and the ty CLI. The project lock
-file pins Python dependencies. Without Nix, install Python 3.12 and uv, then
+The shell supplies CPython 3.14, uv, and the ty CLI. The project lock
+file pins Python dependencies. Without Nix, install Python 3.14 and uv, then
 run `uv sync --locked`. For CLI type checking outside Nix, use
 `uvx ty check`.
 

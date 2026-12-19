@@ -16,7 +16,7 @@
         in {
           default = pkgs.mkShell {
             packages = [
-              pkgs.python312
+              pkgs.python314
               pkgs.uv
               pkgs.ty
               pkgs.git
@@ -24,7 +24,7 @@
               pkgs.starship
               pkgs.nix-output-monitor
             ];
-            UV_PYTHON = "${pkgs.python312}/bin/python3.12";
+            UV_PYTHON = "${pkgs.python314}/bin/python3.14";
             UV_PYTHON_DOWNLOADS = "never";
             shellHook = ''
               if [[ $- == *i* ]]; then
